@@ -28,6 +28,12 @@ const STATUS_KEYWORD_MAP: Array<[RegExp, (typeof CRM_STATUS_VALUES)[number]]> = 
   [/follow|interested|good|hot|warm|qualified/i, 'GOOD_LEAD_FOLLOW_UP'],
 ];
 
+const DATE_LIKE_RE = /^\d{4}-\d{2}-\d{2}([ T]\d{2}:\d{2}(:\d{2})?)?$|^\d{1,2}[/-]\d{1,2}[/-]\d{2,4}$/;
+
+function isLikelyDate(value: string): boolean {
+  return DATE_LIKE_RE.test(value.trim());
+}
+
 function normalizePhone(raw: string): { countryCode: string; number: string } {
   const digits = raw.replace(/[^\d+]/g, '');
   if (digits.startsWith('+')) {
@@ -73,9 +79,14 @@ export class MockAiProvider implements AiProvider {
         if (!value) continue;
 
         for (const match of value.matchAll(EMAIL_RE)) emails.add(match[0]);
-        for (const match of value.matchAll(PHONE_RE)) {
-          const { number } = normalizePhone(match[0]);
-          if (number.length >= 7) phones.add(match[0].trim());
+
+        // Skip phone-scanning fields that are clearly dates/timestamps (e.g. "2026-05-13
+        // 14:20:48") — their digit runs are long enough to otherwise look phone-shaped.
+        if (!HEADER_HINTS.created_at?.test(key) && !isLikelyDate(value)) {
+          for (const match of value.matchAll(PHONE_RE)) {
+            const { number } = normalizePhone(match[0]);
+            if (number.length >= 9 && number.length <= 13) phones.add(match[0].trim());
+          }
         }
 
         for (const [field, hint] of Object.entries(HEADER_HINTS)) {
