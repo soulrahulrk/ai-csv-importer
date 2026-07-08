@@ -1,9 +1,8 @@
 import { Readable } from 'node:stream';
 import { parse } from 'fast-csv';
 import type { RawRecord } from '@csv-importer/shared';
-import { MAX_ROWS_PER_IMPORT } from '@csv-importer/shared';
+import { MAX_ROWS_PER_IMPORT, normalizeHeaders } from '@csv-importer/shared';
 import { AppError } from '../../utils/errors.js';
-import { normalizeHeaders } from './csv-normalizer.js';
 
 export interface ParsedCsv {
   headers: string[];

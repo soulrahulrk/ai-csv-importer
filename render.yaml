@@ -1,0 +1,26 @@
+# Render Blueprint — deploys the backend API as a Docker web service.
+# The frontend is intended for Vercel (see apps/web/vercel.json), but you can add
+# a second service here pointing at apps/web/Dockerfile if you prefer one host.
+services:
+  - type: web
+    name: csv-importer-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '4000'
+      - key: AI_PROVIDER
+        value: mock # change to openai | gemini | claude and set the matching key below
+      - key: CORS_ORIGIN
+        sync: false # set to your deployed frontend URL, e.g. https://your-app.vercel.app
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CLAUDE_API_KEY
+        sync: false
