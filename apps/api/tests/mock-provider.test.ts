@@ -74,6 +74,28 @@ describe('MockAiProvider (heuristic extractor)', () => {
     expect(output.response.records[0]?.crm_status).toBe('');
   });
 
+  it('fuzzy-maps a campaign/project column to an allowed data_source slug', async () => {
+    const output = await provider.extractBatch({
+      jobId: 'test',
+      batchIndex: 0,
+      headers: ['email', 'campaign_name'],
+      rows: [{ email: 'a@x.com', campaign_name: 'Sarjapur Plots - June' }],
+    });
+
+    expect(output.response.records[0]?.data_source).toBe('sarjapur_plots');
+  });
+
+  it('infers crm_status from free-text notes when there is no dedicated status column', async () => {
+    const output = await provider.extractBatch({
+      jobId: 'test',
+      batchIndex: 0,
+      headers: ['email', 'comments'],
+      rows: [{ email: 'a@x.com', comments: 'Not interested, closed lost' }],
+    });
+
+    expect(output.response.records[0]?.crm_status).toBe('BAD_LEAD');
+  });
+
   it('assigns every input row to exactly one of records/skipped, referencing sourceIndex', async () => {
     const rows: Array<Record<string, string>> = [
       { email: 'a@x.com' },

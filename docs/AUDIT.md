@@ -65,7 +65,7 @@ and how it was verified. Legend: ✅ done · ➕ bonus · ⭐ extra (beyond spec
 | Retry mechanism for failed AI batches | ✅ | `utils/retry.ts` + `batch-processor.ts` (backoff + jitter) |
 | Virtualized table for large CSVs | ✅ | `virtualized-data-table.tsx` (TanStack Virtual) |
 | Dark mode | ✅ | `theme-provider.tsx`, `theme-toggle.tsx` (next-themes) |
-| Unit tests | ✅ | 56 tests across `apps/api/tests` + `apps/web/tests` |
+| Unit tests | ✅ | 58 tests across `apps/api/tests` + `apps/web/tests` |
 | Docker setup | ✅ | `apps/api/Dockerfile`, `apps/web/Dockerfile`, `docker-compose.yml` |
 | Deployment (Vercel/Railway/Render) | ✅ | `vercel.json`, `railway.json`, `render.yaml`, `docs/DEPLOYMENT.md` |
 | Well-written README | ✅ | `README.md` + `docs/` |
@@ -87,7 +87,7 @@ and how it was verified. Legend: ✅ done · ➕ bonus · ⭐ extra (beyond spec
 
 ## Verification performed
 
-- **Backend:** 30 Vitest tests (CSV edge cases, mock provider, batch retry/partial
+- **Backend:** 32 Vitest tests (CSV edge cases, mock provider, batch retry/partial
   failure, prompt integrity, full supertest API flow) — all passing.
 - **Frontend:** 26 Vitest tests (formatters, CRM display, export escaping, preview
   hook validation) — all passing.

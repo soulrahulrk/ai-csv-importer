@@ -7,25 +7,30 @@ const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi;
 const PHONE_RE = /(\+?\d[\d\s().-]{7,}\d)/g;
 
 const HEADER_HINTS: Record<string, RegExp> = {
-  name: /\b(name|lead|contact|customer|full[_ ]?name)\b/i,
-  company: /\b(company|organi[sz]ation|business|firm)\b/i,
-  city: /\bcity\b/i,
-  state: /\b(state|province|region)\b/i,
-  country: /\bcountry\b/i,
-  lead_owner: /\b(owner|agent|assigned|rep)\b/i,
-  crm_status: /\b(status|stage|outcome|disposition)\b/i,
-  data_source: /\b(source|campaign|project|utm)\b/i,
-  possession_time: /\bpossession\b/i,
-  description: /\b(desc|requirement|interest)\b/i,
-  crm_note: /\b(note|remark|comment|feedback)\b/i,
-  created_at: /\b(date|created|timestamp|time)\b/i,
+  // Note: these intentionally match word-adjacent and plural forms too
+  // (e.g. "Comments", "Notes", "email_address") — real headers are rarely the
+  // exact singular keyword, so we anchor on the start of a word only.
+  name: /\b(name|lead|contact|customer)/i,
+  company: /\b(compan|organi[sz]ation|business|firm)/i,
+  city: /\bcit(y|ies)\b/i,
+  state: /\b(state|province|region)/i,
+  country: /\bcountr(y|ies)\b/i,
+  lead_owner: /\b(owner|agent|assigned|\brep\b|sales[_ ]?rep)/i,
+  crm_status: /\b(status|stage|outcome|disposition)/i,
+  data_source: /\b(source|campaign|project|utm)/i,
+  possession_time: /\bpossession/i,
+  description: /\b(desc|requirement|interest)/i,
+  crm_note: /\b(note|remark|comment|feedback)/i,
+  created_at: /\b(date|created|timestamp|\btime\b)/i,
 };
 
+// Ordered by priority — the first pattern that matches wins, so more specific
+// "closed won" / "closed lost" phrasings resolve before generic keywords.
 const STATUS_KEYWORD_MAP: Array<[RegExp, (typeof CRM_STATUS_VALUES)[number]]> = [
-  [/sale|closed[ -]?won|converted|won/i, 'SALE_DONE'],
-  [/not[ -]?interested|junk|invalid|bad|spam/i, 'BAD_LEAD'],
-  [/no[ -]?(answer|response|connect|pick)|unreachable|busy/i, 'DID_NOT_CONNECT'],
-  [/follow|interested|good|hot|warm|qualified/i, 'GOOD_LEAD_FOLLOW_UP'],
+  [/sale|closed[ -]?won|converted|\bwon\b|deal[ -]?(done|closed)|onboard/i, 'SALE_DONE'],
+  [/not[ -]?interested|closed[ -]?lost|junk|invalid|\bbad\b|spam/i, 'BAD_LEAD'],
+  [/no[ -]?(answer|response|connect|pick)|unreachable|busy|not[ -]?reachable/i, 'DID_NOT_CONNECT'],
+  [/follow|interested|\bgood\b|\bhot\b|\bwarm\b|qualified/i, 'GOOD_LEAD_FOLLOW_UP'],
 ];
 
 const DATE_LIKE_RE = /^\d{4}-\d{2}-\d{2}([ T]\d{2}:\d{2}(:\d{2})?)?$|^\d{1,2}[/-]\d{1,2}[/-]\d{2,4}$/;
@@ -51,6 +56,26 @@ function normalizePhone(raw: string): { countryCode: string; number: string } {
 function matchEnum(value: string, allowed: readonly string[]): string {
   const normalized = value.trim().toUpperCase().replace(/[\s-]+/g, '_');
   return allowed.includes(normalized) ? normalized : '';
+}
+
+/**
+ * Fuzzy-matches a free-text source/campaign/project value (e.g. "Sarjapur Plots
+ * - June", "Meridian Tower - Phase 2") to an allowed `data_source` slug by
+ * checking whether the text contains the slug's distinctive lead token
+ * (sarjapur, meridian, eden, varah). Exact match still wins first. Mirrors what
+ * the prompt asks real LLMs to do for the data_source field.
+ */
+function matchDataSource(value: string): string {
+  const exact = matchEnum(value, DATA_SOURCE_VALUES);
+  if (exact) return exact;
+
+  const haystack = value.toLowerCase();
+  for (const slug of DATA_SOURCE_VALUES) {
+    const leadToken = slug.split('_')[0] ?? '';
+    if (leadToken.length >= 4 && haystack.includes(leadToken)) return slug;
+  }
+  if (/on[ -]?demand/.test(haystack)) return 'leads_on_demand';
+  return '';
 }
 
 /**
@@ -108,14 +133,18 @@ export class MockAiProvider implements AiProvider {
       if (phoneList.length > 1) noteParts.push(`Other numbers: ${phoneList.slice(1).join(', ')}`);
       if (byField.crm_note) noteParts.push(byField.crm_note);
 
+      // Prefer an explicit status column; otherwise infer from free-text
+      // status/notes (mirrors what the prompt asks real LLMs to do — e.g.
+      // "Not interested, closed lost" -> BAD_LEAD).
       const statusSource = byField.crm_status ?? '';
       let crm_status = matchEnum(statusSource, CRM_STATUS_VALUES);
       if (!crm_status) {
-        const hit = STATUS_KEYWORD_MAP.find(([re]) => re.test(statusSource));
+        const freeText = [statusSource, byField.crm_note, byField.description].filter(Boolean).join(' ');
+        const hit = STATUS_KEYWORD_MAP.find(([re]) => re.test(freeText));
         crm_status = hit ? hit[1] : '';
       }
 
-      const data_source = matchEnum(byField.data_source ?? '', DATA_SOURCE_VALUES);
+      const data_source = matchDataSource(byField.data_source ?? '');
 
       const matchedFieldCount = Object.keys(byField).length;
       const confidence = Math.min(0.95, 0.45 + matchedFieldCount * 0.07 + (emailList.length ? 0.1 : 0));

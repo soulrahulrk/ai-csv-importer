@@ -7,7 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black)
 ![Express](https://img.shields.io/badge/Express-4-000000)
-![Tests](https://img.shields.io/badge/tests-56%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-58%20passing-brightgreen)
 ![AI Providers](https://img.shields.io/badge/AI-OpenAI%20%7C%20Gemini%20%7C%20Claude%20%7C%20Mock-8b5cf6)
 
 </div>
@@ -28,7 +28,7 @@
 - 📡 **Live progress over SSE** — real-time batch/row/retry counts, with automatic REST fallback if the stream drops.
 - 🎨 **Polished SaaS UI** — drag & drop, sticky-header **virtualized** tables (50k rows scroll smoothly), dark mode, confidence indicators, empty/error states, JSON/CSV export.
 - 🧱 **Type-safe end to end** — one shared Zod schema drives the AI prompt, the API validation, and the UI table. Strict TS, **no `any`**.
-- ✅ **56 tests**, Docker, and one-command local run.
+- ✅ **58 tests**, Docker, and one-command local run.
 
 ---
 
@@ -263,7 +263,7 @@ npm test --workspace apps/api  # backend: CSV edge cases, mock provider, batch r
 npm test --workspace apps/web  # frontend: formatters, crm-display, export, hooks
 ```
 
-**56 tests.** Backend covers malformed/blank/huge CSVs, duplicate & blank
+**58 tests.** Backend covers malformed/blank/huge CSVs, duplicate & blank
 headers, BOM, embedded newlines, the skip rule, multi-email/phone handling,
 batch retry + non-retryable + partial-failure behavior, prompt integrity, and a
 full end-to-end API flow (supertest). Frontend covers formatters, CRM display

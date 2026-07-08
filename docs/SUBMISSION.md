@@ -27,7 +27,7 @@ Everything needed to submit this assignment to **varun@groweasy.ai** by the
 >   in `docs/prompts/`.
 > - Batch processing includes bounded concurrency, retries with backoff, and
 >   partial-failure handling; progress streams live to the UI over SSE.
-> - 56 tests, Docker, and a requirement-by-requirement audit in `docs/AUDIT.md`.
+> - 58 tests, Docker, and a requirement-by-requirement audit in `docs/AUDIT.md`.
 >
 > The README has setup instructions and screenshots. Sample CSVs (Facebook /
 > real-estate CRM / messy manual sheet) are in `samples/` — the deployed app
@@ -69,7 +69,7 @@ express  crm  data-extraction  tailwindcss  zod  monorepo  react
 
 **Quality gates (all currently green locally)**
 - [x] `npm run build` (all workspaces) succeeds
-- [x] `npm test` — 56 tests pass
+- [x] `npm test` — 58 tests pass
 - [x] `npm run lint` — clean (one benign TanStack/React-Compiler info warning)
 - [x] `npm run typecheck` — clean, strict, no `any`
 - [x] End-to-end verified in a real browser, zero console errors
