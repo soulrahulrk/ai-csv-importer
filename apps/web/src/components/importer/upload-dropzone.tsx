@@ -46,7 +46,7 @@ export function UploadDropzone({ onFileSelected, disabled }: UploadDropzoneProps
         if (!disabled) handleFiles(event.dataTransfer.files);
       }}
       className={cn(
-        'group relative flex flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed px-6 py-16 text-center transition-colors',
+        'upload-zone group relative flex flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed px-6 py-16 text-center transition-colors',
         'cursor-pointer select-none',
         isDragActive ? 'border-primary bg-accent' : 'border-border hover:border-primary/50 hover:bg-muted/40',
         disabled && 'pointer-events-none opacity-60',
@@ -72,7 +72,7 @@ export function UploadDropzone({ onFileSelected, disabled }: UploadDropzoneProps
         <p className="text-base font-semibold">
           {isDragActive ? 'Drop your CSV file here' : 'Drag & drop your CSV file here'}
         </p>
-        <p className="text-sm text-muted-foreground">or click to browse from your computer</p>
+        <p className="text-sm text-muted-foreground">or browse files on your computer</p>
       </div>
       <p className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">
         Supports .csv &middot; max {formatBytes(MAX_UPLOAD_SIZE_BYTES)} &middot; any column layout

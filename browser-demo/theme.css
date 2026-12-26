@@ -1,0 +1,156 @@
+:root {
+  --accent: #08705c;
+  --ink: #102f2b;
+  --bg: #f5f8f7;
+  --line: #dfe8e3;
+  --muted: #506963;
+  --radius: 16px;
+  --space: 24px;
+}
+.hero-title {
+  flex-wrap: wrap;
+}
+.hero-title h1 {
+  margin-top: 10px;
+}
+.import {
+  grid-template-columns: 1fr 1.65fr;
+  align-items: start;
+}
+h2 {
+  font-size: 20px;
+}
+h2 svg,
+.restore,
+.footnote svg {
+  color: var(--accent);
+}
+.restore {
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 36px;
+}
+.restore:hover {
+  text-decoration: underline;
+}
+.editor {
+  background: #0e2a27;
+  color: #c4fbe6;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 17px 0;
+}
+.editor .between {
+  font: 12px monospace;
+  padding: 14px 17px;
+  border-bottom: 1px solid #ffffff26;
+  color: #9fd2bf;
+}
+textarea {
+  display: block;
+  resize: vertical;
+  font: 14px/2 monospace;
+  min-height: 254px;
+  width: 100%;
+  padding: 17px;
+}
+.editor:focus-within {
+  box-shadow: 0 0 0 3px #4dc6a7;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+.summary > div {
+  background: var(--bg);
+  padding: 14px;
+  border-radius: 12px;
+  position: relative;
+}
+.summary b {
+  font-size: 29px;
+  line-height: 1.2;
+}
+.summary svg {
+  position: absolute;
+  right: 14px;
+  top: 15px;
+  color: var(--accent);
+}
+.summary > div:first-child {
+  background: #e0f7ec;
+  color: #07644a;
+}
+.record {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 4px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.table {
+  max-height: 460px;
+  overflow: auto;
+}
+.heading {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+}
+.warn {
+  color: #894709;
+  background: #fff2de;
+}
+.footnote {
+  font-size: 13px;
+  margin-top: 24px;
+}
+@media (max-width: 990px) {
+  .import {
+    grid-template-columns: 1fr;
+  }
+  textarea {
+    min-height: 185px;
+  }
+}
+@media (max-width: 520px) {
+  :root {
+    --space: 16px;
+  }
+  .record {
+    grid-template-columns: 1fr auto;
+  }
+  .record > :nth-child(2) {
+    grid-row: 2;
+    font-size: 13px;
+  }
+  .heading {
+    display: none;
+  }
+  .summary {
+    gap: 5px;
+  }
+  .summary > div {
+    padding: 9px;
+  }
+  .summary svg {
+    display: none;
+  }
+  .summary small,
+  .record .tag {
+    font-size: 11px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .panel > .between {
+    flex-wrap: wrap;
+  }
+}

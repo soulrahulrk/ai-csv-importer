@@ -39,15 +39,15 @@ export default function ImporterPage() {
   }, [job]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="import-workspace flex min-h-screen flex-col">
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
-        <div className="mb-8 space-y-1.5">
+        <div className="import-heading mb-8 space-y-1.5">
+          <span>Contacts / CSV import</span>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Import your leads</h1>
           <p className="text-sm text-muted-foreground sm:text-base">
-            Upload a CSV from any source — Facebook, Google Ads, a CRM export, or a manual sheet. AI maps whatever
-            columns it finds into the GrowEasy CRM format automatically.
+            Review the rows in your CSV before mapping them to GrowEasy contacts.
           </p>
         </div>
 
