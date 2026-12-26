@@ -322,3 +322,11 @@ Built for the GrowEasy Software Developer assignment.
 See the **[requirement audit](docs/AUDIT.md)** for a requirement-by-requirement mapping.
 
 </div>
+
+## Interactive browser demo
+
+[Open CSV lead mapper](https://portfoliork-gamma.vercel.app/demos/ai-csv-importer.html)
+
+Paste a small CSV sample to normalize contact fields and detect duplicates. This local parser demonstrates the mock provider workflow. No CRM writes or external AI calls.
+
+Open [the standalone HTML file](browser-demo/index.html) locally to try it offline. It runs entirely in the browser without a server, account or API key.
