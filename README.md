@@ -12,6 +12,10 @@
 
 </div>
 
+**[Open the live app · Clean a lead file](https://rahul-live-tools.vercel.app/csv/)**
+
+Upload CSV, correct suggested columns, deduplicate contacts and download accepted and skipped rows. The hosted path uses rules and does not call an LLM or write to a CRM. [Standalone Python backend](live_backend/) · [API contract](https://github.com/soulrahulrk/rahul-live-tools/blob/main/API.md) · [Tests](https://github.com/soulrahulrk/rahul-live-tools/tree/main/tests)
+
 > **The challenge isn't parsing CSVs — it's mapping arbitrary, messy layouts into a fixed CRM schema.** This app does that with a provider-agnostic AI extraction layer, streaming batch processing with retries and partial-failure handling, and a polished upload → preview → confirm → results flow.
 
 <div align="center">
