@@ -4,7 +4,7 @@
 
 This directory packages the csv route from the shared Python backend as an independent service. The public deployment runs the shared handler. The original application and its standalone examples are preserved separately.
 
-Run from this directory with Python 3.13. Use `python -m unittest test_backend` for local tests and `python server.py` to start a loopback server on port 8765. Send JSON to `POST /api/index` on that server. The optional Vercel project root for a standalone API is this directory.
+Run from this directory with Python 3.13. Use `python -m unittest discover` for local tests and `python server.py` to start a loopback server on port 8765. Send JSON to `POST /api/index` on that server. The optional Vercel project root for a standalone API is this directory.
 
 ```json
 {
@@ -14,3 +14,5 @@ Run from this directory with Python 3.13. Use `python -m unittest test_backend` 
 ```
 
 This endpoint processes inputs in memory. No database or external API key is required.
+
+The issues array identifies duplicate source records and discarded contact fields. Dates and common ID columns are excluded from automatic phone matching. Review suggestions before exporting.
