@@ -16,3 +16,7 @@ Run from this directory with Python 3.13. Use `python -m unittest discover` for 
 This endpoint processes inputs in memory. No database or external API key is required.
 
 The issues array identifies duplicate source records and discarded contact fields. Dates and common ID columns are excluded from automatic phone matching. Review suggestions before exporting.
+
+## Document review
+
+The [hosted CSV importer](https://rahul-live-tools.vercel.app/csv/) also searches text PDFs and CSVs, extracts labeled invoice fields and checks supplier, duplicate numbers, arithmetic and purchase order totals in the browser. See the [format, limitations and tests](https://github.com/soulrahulrk/rahul-live-tools#document-review-in-csv-importer) and [matching logic](https://github.com/soulrahulrk/rahul-live-tools/blob/main/web/invoices.mjs). This standalone Python package handles contact imports. The document panel runs separately on the client.
